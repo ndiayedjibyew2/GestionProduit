@@ -1,6 +1,44 @@
-# GestionProduits
+<h1 align="center">📦 GestionProduit</h1>
 
-Application PHP (MVC sans framework) de gestion de catalogue : produits, catégories, stock, utilisateurs.
+<p align="center"><em>Application PHP MVC de gestion de catalogue : produits, catégories, stock et utilisateurs.</em></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/statut-fonctionnel-28C840?style=for-the-badge" alt="statut : fonctionnel">
+  <img src="https://img.shields.io/badge/PHP-8-1E2A4A?style=for-the-badge&logo=php&logoColor=FFFFFF" alt="PHP : 8">
+  <img src="https://img.shields.io/badge/MySQL-PDO-1E2A4A?style=for-the-badge&logo=mysql&logoColor=FFFFFF" alt="MySQL : PDO">
+  <img src="https://img.shields.io/badge/architecture-MVC%20sans%20framework-1E2A4A?style=for-the-badge" alt="architecture : MVC sans framework">
+  <img src="https://img.shields.io/badge/licence-MIT-1E2A4A?style=for-the-badge" alt="licence : MIT">
+</p>
+
+## 🎯 Objectifs du projet
+
+- Mettre en pratique l'**architecture MVC** en PHP, sans framework
+- Gérer un catalogue complet avec un **CRUD** sur les produits et les catégories
+- Appliquer les **bonnes pratiques de sécurité web** : CSRF, sessions, hachage des mots de passe, requêtes préparées
+
+## ✨ Fonctionnalités principales
+
+- Inscription et connexion, avec des rôles **utilisateur** et **administrateur**
+- CRUD des **produits** et des **catégories**
+- Recherche et filtre par catégorie
+- **Alertes de stock** bas et rupture
+- Tableau de bord administrateur et gestion des utilisateurs
+- Interface responsive sans dépendance externe
+
+## 🛠️ Technologies
+
+PHP 8 · MySQL (local) / PostgreSQL (en ligne) · PDO · HTML5 · CSS3 · Vercel
+
+## 📸 Aperçu
+
+<p align="center">
+  <img src="docs/captures/tableau-de-bord.png" alt="Tableau de bord administrateur" width="100%">
+</p>
+<p align="center">
+  <img src="docs/captures/produits.png" alt="Liste des produits avec filtre et niveaux de stock" width="74%">
+  <img src="docs/captures/produits-mobile.png" alt="Liste des produits sur mobile" width="22%">
+</p>
+<p align="center"><sub>Captures prises en local avec des données d'exemple.</sub></p>
 
 ## Structure
 
@@ -14,10 +52,24 @@ database/              schémas MySQL et Postgres
 vercel.json            runtime PHP (vercel-php) + routage
 ```
 
-## En local (XAMPP)
 
-Rien à configurer : MySQL `localhost`, utilisateur `root`, base `gestion_produits`.
-Ouvrir http://localhost/gestions_produits_mvc/
+## ⚙️ Installation en local (XAMPP)
+
+```bash
+git clone https://github.com/ndiayedjibyew2/GestionProduit.git
+```
+
+1. Copiez le dossier dans `C:\xampp\htdocs\gestions_produits_mvc`.
+2. Démarrez **Apache** et **MySQL** depuis le panneau XAMPP.
+3. Dans phpMyAdmin, créez la base `gestion_produits` puis importez `database/schema.mysql.sql`.
+4. Ouvrez http://localhost/gestions_produits_mvc/.
+
+## 🧭 Utilisation
+
+1. Créez un compte depuis **Inscription**.
+2. Passez ce compte en administrateur dans phpMyAdmin : `UPDATE utilisateur SET role = 'admin' WHERE email = 'votre@email.com';`
+3. Ajoutez des catégories, puis des produits avec leur stock.
+4. Suivez les alertes de stock depuis le tableau de bord.
 
 ## En ligne (Vercel + Supabase)
 
@@ -51,3 +103,13 @@ UPDATE utilisateur SET role = 'admin' WHERE email = 'votre@email.com';
   promotion/rétrogradation des utilisateurs, page 404.
 - Interface : nouveau design responsive (menu mobile), sans dépendance externe (plus de jQuery/DataTables).
 - Déploiement : compatible Vercel (sessions stockées en base car les fonctions serverless n'ont pas de disque partagé).
+
+## 📄 Licence
+
+Projet sous licence [MIT](LICENSE).
+
+## 👤 Auteur
+
+**Djiby Ndiaye**, étudiant en Licence 3 IAGE (Informatique Appliquée à la Gestion des Entreprises), ISI Keur Massar, Dakar
+
+[LinkedIn](https://www.linkedin.com/in/djiby-ndiaye-6b829a224/) · [GitHub](https://github.com/ndiayedjibyew2) · Ndiayedjibyew2@gmail.com
